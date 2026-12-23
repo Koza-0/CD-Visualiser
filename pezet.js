@@ -1,8 +1,8 @@
 /* Album-specific preset: Pezet – Muzyka komercyjna (Deluxe). */
 window.PEZET_ALBUMS = [{
  id:'pezet-muzyka-komercyjna',name:'Muzyka komercyjna',artist:'Pezet',
- cover:'pezet-muzyka-komercyjna.webp',colour:'#000000',
- theme:{bgMode:'video',bgVideo:'pezet-muzyka-komercyjna-bg.mp4',bgColour:'#000000',titleFont:'Orbitron',titleColour:'#0FFF50',outlineColour:'#000000',outlineWidth:0,waveColour:'#0FFF50',waveStyle:'flow',progressColour:'#0FFF50'},
+ cover:'media/pezet-muzyka-komercyjna.webp',colour:'#000000',
+ theme:{bgMode:'video',bgVideo:'media/pezet-muzyka-komercyjna-bg.mp4',bgColour:'#000000',titleFont:'Orbitron',titleColour:'#0FFF50',outlineColour:'#000000',outlineWidth:0,waveColour:'#0FFF50',waveStyle:'flow',progressColour:'#0FFF50'},
  tracks:[
  {name:'Hollywood Smile',duration:206},{name:'Mewa',duration:192},{name:'Tyrmand i Hłasko',duration:244},
  {name:'Zszedłem Ze Sceny',duration:171},{name:'Miłość na sprzedaż',duration:199},{name:'Jan Paweł',duration:171},

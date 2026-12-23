@@ -43,3 +43,7 @@ Covers and track lists are built in. Check the lengths against your own CDs.
 When an album's cover and tracklist are ready, use `makeMataAlbumRecord(id, coverDataUrl, tracks)` to create a record with the preset visual theme. Track entries use `{ name: "Song title", duration: 213 }`, where duration is seconds. Save that record through the app's existing IndexedDB album store. Do not clear browser site data: that can erase your locally stored CD collection.
 
 To add another album later, copy one object in `MATA_ALBUMS`, give it a unique `id`, and set its metadata and theme.
+
+
+## Media files
+All video and image assets used by the album visuals are stored in the `media/` folder. Keep this folder when uploading the project to GitHub Pages.

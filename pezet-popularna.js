@@ -1,7 +1,7 @@
 /* Album-specific preset: Pezet – Muzyka Popularna. No cover art by design. */
 window.PEZET_POPULARNA = [{
  id:'pezet-muzyka-popularna',name:'Muzyka Popularna',artist:'Pezet',colour:'#080808',
- theme:{bgMode:'video',bgVideo:'pezet-muzyka-popularna-bg.mp4',bgColour:'#080808',titleFont:'Oswald',titleColour:'#F20D38',outlineColour:'#080808',outlineWidth:0,waveColour:'#F20D38',waveStyle:'bars',progressColour:'#F20D38'},
+ theme:{bgMode:'video',bgVideo:'media/pezet-muzyka-popularna-bg.mp4',bgColour:'#080808',titleFont:'Oswald',titleColour:'#F20D38',outlineColour:'#080808',outlineWidth:0,waveColour:'#F20D38',waveStyle:'bars',progressColour:'#F20D38'},
  tracks:[
  {name:'Gdy przegrywasz',duration:173},
  {name:'Odległość',duration:184},
