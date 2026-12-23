@@ -5,15 +5,15 @@ const F='Patrick Hand';
 const t=(wave,title,outline,width,progress,extra)=>({waveColour:wave,titleColour:title,outlineColour:outline,outlineWidth:width,progressColour:progress,titleFont:F,waveStyle:'flow',...extra});
 const vid=(src,top,progress)=>({video:src,top,bg:'#000',dark:true,theme:t('#ffffff','#ffffff','#000000',4,progress||'#ffffff')});
 const L={
- 'kukon-ogrody-mixtape':{cover:'media/kukon-cover-ogrody-1.jpg',album:'#f4f1ea',dark:false,bg:'#f4f1ea',fx:'drips',theme:t('#111111','#7a1218','#f4f1ea',6,'#7a1218'),
-   tracks:{'Wirtualny Diler':vid('media/kukon-diler.mp4','#062b04'),'Zima 2019':vid('media/kukon-zima.mp4','#000000')}},
- 'kukon-ogrody-mixtape-2':{cover:'media/kukon-cover-ogrody-2.jpg',album:'#000000',dark:true,video:'media/kukon-redroom.mp4',top:'#3a0710',bg:'#000',theme:t('#ffffff','#ffffff','#000000',4,'#a8284c',{scratch:2.2}),
-   tracks:{'Sheraton Kopenhaga':vid('media/kukon-sheraton.mp4','#1d0505','#a8284c')}},
- 'kukon-ogrody-mixtape-3':{cover:'media/kukon-cover-ogrody-3.jpg',album:'#d91200',dark:true,bg:'#d91200',theme:t('#ffffff','#ffffff','#111111',6,'#111111')},
- 'kukon-pauza':{cover:'media/kukon-cover-pauza.jpg',album:'#1f332f',dark:true,image:'media/kukon-cover-pauza.jpg',top:'#14201e',bg:'#000',fx:'smoke',theme:t('#efe8d4','#efe8d4','#14201e',3,'#efe8d4',{waveWidth:1}),
-   tracks:{'BASEBALL':vid('media/kukon-baseball.mp4','#000000')}},
- 'kukon-organic-human':{cover:'media/kukon-cover-organic.jpg',album:'#1c242e',dark:true,bg:'linear-gradient(#3b4754,#1c242e 55%,#000)',fx:'spot',theme:t('#c9d1da','#eef2f6','#1c242e',0,'#c9d1da',{titleFont:'Pinyon Script',waveWidth:.9})},
- 'kukon-rough-n-gentle':{cover:'media/kukon-cover-rough.jpg',album:'#9e2f1c',dark:true,bg:'#9e2f1c',theme:t('#ffffff','#ffffff','#5c170c',5,'#3d8a4a')}
+ 'kukon-ogrody-mixtape':{cover:'kukon-cover-ogrody-1.jpg',album:'#f4f1ea',dark:false,bg:'#f4f1ea',fx:'drips',theme:t('#111111','#7a1218','#f4f1ea',6,'#7a1218'),
+   tracks:{'Wirtualny Diler':vid('kukon-diler.mp4','#062b04'),'Zima 2019':vid('kukon-zima.mp4','#000000')}},
+ 'kukon-ogrody-mixtape-2':{cover:'kukon-cover-ogrody-2.jpg',album:'#000000',dark:true,video:'kukon-redroom.mp4',top:'#3a0710',bg:'#000',theme:t('#ffffff','#ffffff','#000000',4,'#a8284c',{scratch:2.2}),
+   tracks:{'Sheraton Kopenhaga':vid('kukon-sheraton.mp4','#1d0505','#a8284c')}},
+ 'kukon-ogrody-mixtape-3':{cover:'kukon-cover-ogrody-3.jpg',album:'#d91200',dark:true,bg:'#d91200',theme:t('#ffffff','#ffffff','#111111',6,'#111111')},
+ 'kukon-pauza':{cover:'kukon-cover-pauza.jpg',album:'#1f332f',dark:true,image:'kukon-cover-pauza.jpg',top:'#14201e',bg:'#000',fx:'smoke',theme:t('#efe8d4','#efe8d4','#14201e',3,'#efe8d4',{waveWidth:1}),
+   tracks:{'BASEBALL':vid('kukon-baseball.mp4','#000000')}},
+ 'kukon-organic-human':{cover:'kukon-cover-organic.jpg',album:'#1c242e',dark:true,bg:'linear-gradient(#3b4754,#1c242e 55%,#000)',fx:'spot',theme:t('#c9d1da','#eef2f6','#1c242e',0,'#c9d1da',{titleFont:'Pinyon Script',waveWidth:.9})},
+ 'kukon-rough-n-gentle':{cover:'kukon-cover-rough.jpg',album:'#9e2f1c',dark:true,bg:'#9e2f1c',theme:t('#ffffff','#ffffff','#5c170c',5,'#3d8a4a')}
 };
 for(const a of window.KUKON_ALBUMS||[]){const l=L[a.id];if(l){a.cover=l.cover;l.base=a.colour}}
 const lookFor=a=>{const l=a&&L[a.id];return l&&(a.theme?.bgColour||'').toLowerCase()===(l.base||'').toLowerCase()?l:null};
