@@ -77,6 +77,15 @@
 <script src="seed.js"></script>
 <script src="albums.js"></script>
 <script>
+/* Built-in fallback: the Mata presets still load if albums.js is missing or cached incorrectly. */
+window.MATA_ALBUMS = window.MATA_ALBUMS || [
+ {id:'mata-100-dni-do-matury',name:'100 dni do matury',artist:'Mata',cover:'',colour:'#243b55',theme:{bgMode:'image',bgImage:'',bgColour:'#243b55',titleFont:'Oswald',titleColour:'#f4d34e',outlineColour:'#243b55',outlineWidth:0,waveColour:'#f4d34e',waveStyle:'flow',progressColour:'#f4d34e'},tracks:[]},
+ {id:'mata-2038-warszawa',name:'2038: WARSZAWA',artist:'Mata',cover:'',colour:'#ffffff',theme:{bgMode:'solid',bgColour:'#ffffff',titleFont:'Oswald',titleColour:'#111111',outlineColour:'#ffffff',outlineWidth:0,waveColour:'#111111',waveStyle:'flow',progressColour:'#111111'},tracks:[]},
+ {id:'mata-2039-zlote-piaski',name:'2039: ZŁOTE PIASKI',artist:'Mata',cover:'',colour:'#e96b27',theme:{bgMode:'gradient',bgColour:'#e84b24',bgColour2:'#f4c52e',titleFont:'Patrick Hand',titleColour:'#ffffff',outlineColour:'#e96b27',outlineWidth:0,waveColour:'#ffffff',waveStyle:'flow',progressColour:'#ffffff'},tracks:[]},
+ {id:'mata-2040',name:'#MATA2040',artist:'Mata',cover:'',colour:'#c9272c',theme:{bgMode:'gradient',bgColour:'#ffffff',bgColour2:'#c9272c',titleFont:'Oswald',titleColour:'#ffffff',outlineColour:'#111111',outlineWidth:2,waveColour:'#111111',waveStyle:'flow',progressColour:'#ffffff'},tracks:[]}
+];
+</script>
+<script>
 (()=>{
 'use strict';
 const $=id=>document.getElementById(id);const DB='cd-visualiser-db',STORE='albums';let db,albums=[],selectedId=null,editingId=null,menuId=null,formCover='',formColour='#6ba3b8',formTheme=null,formBgImage='',currentAlbum=null,trackIndex=0,base=0,start=0,playing=false,wakeLock=null,shownIndex=0,fade=1,phase=0,lastFrame=0,level=0,pointer=null,swiped=false,animationId=0;
