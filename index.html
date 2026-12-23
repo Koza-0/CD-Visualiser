@@ -34,6 +34,23 @@
 .player-screen.pezet-komercyjna .player-cover{border:1px solid #0FFF50}
 .player-screen.pezet-komercyjna #waveCanvas{filter:drop-shadow(0 0 5px #0FFF50)}
 
+
+/* Pezet – Muzyka Popularna: black/red, video-led, no artwork. */
+.album-screen.pezet-popularna .album-head img{display:none!important}
+.album-screen.pezet-popularna .album-head{min-height:80px;align-items:center}
+.album-screen.pezet-popularna .album-title,.album-screen.pezet-popularna .album-artist{color:#F20D38}
+.album-screen.pezet-popularna .back{color:#F20D38}
+.album-screen.pezet-popularna .primary{background:#F20D38;color:#080808}
+.album-screen.pezet-popularna .track-row{color:#F20D38;border-top-color:#F20D3840}
+.player-screen.pezet-popularna{background:#080808!important;color:#F20D38}
+.player-screen.pezet-popularna .player-back{color:#F20D38;font-family:'Oswald',sans-serif;letter-spacing:.05em}
+.player-screen.pezet-popularna .player-cover{display:none!important}
+.player-screen.pezet-popularna .cover-progress{align-items:center}
+.player-screen.pezet-popularna .progress{height:3px;background:#F20D3855}
+.player-screen.pezet-popularna .progress-fill{background:#F20D38}
+.player-screen.pezet-popularna .control{background:#F20D38;color:#080808;border-radius:4px;font-family:'Oswald',sans-serif}
+.player-screen.pezet-popularna #waveCanvas{filter:drop-shadow(0 0 7px #F20D3877)}
+.player-screen.pezet-popularna .player-note{color:#F20D38}
 </style>
 </head>
 <body>
@@ -91,6 +108,7 @@
 <script src="seed.js"></script>
 <script src="albums.js"></script>
 <script src="pezet.js"></script>
+<script src="pezet-popularna.js"></script>
 <script>
 /* Built-in fallback: the Mata presets still load if albums.js is missing or cached incorrectly. */
 window.MATA_ALBUMS = window.MATA_ALBUMS || [
@@ -120,6 +138,8 @@ function setTheme(colour,theme){
  const bg=mode==='gradient'?`linear-gradient(${t.bgDirection||'135deg'}, ${t.bgColour||c}, ${t.bgColour2||c})`:mode==='image'&&t.bgImage?`linear-gradient(#0002,#0002),url("${t.bgImage}") center/cover`:(t.bgColour||c);
  player.classList.toggle('has-video-bg',mode==='video'&&!!t.bgVideo);
  player.classList.toggle('pezet-komercyjna',currentAlbum?.id==='pezet-muzyka-komercyjna');
+ player.classList.toggle('pezet-popularna',currentAlbum?.id==='pezet-muzyka-popularna');
+ $('albumScreen').classList.toggle('pezet-popularna',currentAlbum?.id==='pezet-muzyka-popularna');
  player.style.background=mode==='video'?'#000':bg;
  if(mode==='video'&&t.bgVideo){if(video.getAttribute('src')!==t.bgVideo){video.src=t.bgVideo;video.load()}}
  else{video.pause();video.removeAttribute('src');video.load()}
@@ -172,7 +192,7 @@ function draw(now){const dt=lastFrame?Math.min(now-lastFrame,50)/1000:0;lastFram
 async function refresh(){albums=await dbAll();albums.sort((a,b)=>(a.name||'').localeCompare(b.name||''));renderHome()}
 async function init(){db=await openDB();const have=await dbAll();let added=[];try{added=JSON.parse(localStorage.getItem('cd-added')||'[]')}catch(e){}
 const demo={id:'mata-demo',name:'Młody Matczak',artist:'Mata',cover:window.SEED_COVER,colour:'#6ba3b8',tracks:window.SEED_TRACKS.map(([name,duration])=>({name,duration}))};
-for(const preset of [demo,...(window.MATA_ALBUMS||[]),...(window.PEZET_ALBUMS||[])]){const saved=have.find(a=>a.id===preset.id);
+for(const preset of [demo,...(window.MATA_ALBUMS||[]),...(window.PEZET_ALBUMS||[]),...(window.PEZET_POPULARNA||[])]){const saved=have.find(a=>a.id===preset.id);
 if(saved){const noCover=!saved.cover||saved.cover.startsWith('covers/'),noTracks=!(saved.tracks&&saved.tracks.length);if(noCover||noTracks)await dbPut({...saved,cover:noCover?preset.cover:saved.cover,tracks:noTracks?preset.tracks:saved.tracks})}
 else if(!added.includes(preset.id)&&!(preset===demo&&have.length))await dbPut({...preset,updated:Date.now()});
 if(!added.includes(preset.id))added.push(preset.id)}
