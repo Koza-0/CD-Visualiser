@@ -27,3 +27,19 @@ Albums are stored in IndexedDB in the browser on that device. They are not uploa
 ## Install on iPhone
 
 After publishing to GitHub Pages, open the site in Safari, tap **Share → Add to Home Screen**, and enable **Open as Web App** if shown. The project includes a web app manifest and a small service worker for caching the app shell. The collection itself remains in IndexedDB on the phone.
+
+
+## Mata album catalogue (`albums.js`)
+
+`albums.js` is the editable catalogue for Mata album metadata and per-album visual themes. It currently contains presets for:
+
+- 100 dni do matury
+- 2038: WARSZAWA
+- 2039: ZŁOTE PIASKI
+- #MATA2040
+
+The track arrays are deliberately empty until the exact tracklists and durations are confirmed. The cover paths are placeholders; put the matching image files in a `covers/` folder and update the paths if needed. This avoids importing blank or broken album entries into your existing library.
+
+When an album's cover and tracklist are ready, use `makeMataAlbumRecord(id, coverDataUrl, tracks)` to create a record with the preset visual theme. Track entries use `{ name: "Song title", duration: 213 }`, where duration is seconds. Save that record through the app's existing IndexedDB album store. Do not clear browser site data: that can erase your locally stored CD collection.
+
+To add another album later, copy one object in `MATA_ALBUMS`, give it a unique `id`, and set its metadata and theme.
