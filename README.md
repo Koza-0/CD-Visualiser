@@ -9,7 +9,7 @@ Open `index.html` in a modern browser. For best results (and for iPhone Add to H
 ## Publish with GitHub Pages
 
 1. Create a GitHub repository.
-2. Upload `index.html`, `seed.js`, and this README to the repository root.
+2. Upload all the files in this folder to the repository root.
 3. In **Settings → Pages**, choose **Deploy from a branch**, select `main` and `/ (root)`, then Save.
 4. Open the published HTTPS URL on your iPhone in Safari.
 5. Use **Share → Add to Home Screen**.
@@ -38,7 +38,7 @@ After publishing to GitHub Pages, open the site in Safari, tap **Share → Add t
 - 2039: ZŁOTE PIASKI
 - #MATA2040
 
-The track arrays are deliberately empty until the exact tracklists and durations are confirmed. The cover paths are placeholders; put the matching image files in a `covers/` folder and update the paths if needed. This avoids importing blank or broken album entries into your existing library.
+Covers and track lists are built in. Check the lengths against your own CDs.
 
 When an album's cover and tracklist are ready, use `makeMataAlbumRecord(id, coverDataUrl, tracks)` to create a record with the preset visual theme. Track entries use `{ name: "Song title", duration: 213 }`, where duration is seconds. Save that record through the app's existing IndexedDB album store. Do not clear browser site data: that can erase your locally stored CD collection.
 
