@@ -6,26 +6,26 @@
 window.MATA_ALBUMS = [
   {
     id: "mata-100-dni-do-matury", name: "100 dni do matury", artist: "Mata",
-    cover: "covers/100-dni-do-matury.jpg",
+    cover: "covers/100-dni-do-matury.png",
     colour: "#d4b52c",
-    theme: { bgMode: "image", bgImage: "", bgColour: "#243b55", titleFont: "Oswald", titleColour: "#f4d34e", outlineColour: "#243b55", outlineWidth: 0, waveColour: "#f4d34e", waveStyle: "flow", progressColour: "#f4d34e" },
+    theme: { bgMode: "solid", bgColour: "#4B1020", titleFont: "Oswald", titleColour: "#FFD84D", outlineColour: "#4B1020", outlineWidth: 0, waveColour: "#FFD84D", waveStyle: "flow", progressColour: "#FFD84D" },
     tracks: []
   },
   {
     id: "mata-2038-warszawa", name: "2038: WARSZAWA", artist: "Mata",
-    cover: "covers/2038-warszawa.jpg", colour: "#ffffff",
+    cover: "covers/2038-warszawa.png", colour: "#ffffff",
     theme: { bgMode: "solid", bgColour: "#ffffff", titleFont: "Oswald", titleColour: "#111111", outlineColour: "#ffffff", outlineWidth: 0, waveColour: "#111111", waveStyle: "flow", progressColour: "#111111" },
     tracks: []
   },
   {
     id: "mata-2039-zlote-piaski", name: "2039: ZŁOTE PIASKI", artist: "Mata",
-    cover: "covers/2039-zlote-piaski.jpg", colour: "#e96b27",
+    cover: "covers/2039-zlote-piaski.png", colour: "#e96b27",
     theme: { bgMode: "gradient", bgColour: "#e84b24", bgColour2: "#f4c52e", titleFont: "Patrick Hand", titleColour: "#ffffff", outlineColour: "#e96b27", outlineWidth: 0, waveColour: "#ffffff", waveStyle: "flow", progressColour: "#ffffff" },
     tracks: []
   },
   {
     id: "mata-2040", name: "#MATA2040", artist: "Mata",
-    cover: "covers/mata2040.jpg", colour: "#c9272c",
+    cover: "covers/mata2040.png", colour: "#c9272c",
     theme: { bgMode: "gradient", bgColour: "#ffffff", bgColour2: "#c9272c", titleFont: "Oswald", titleColour: "#ffffff", outlineColour: "#111111", outlineWidth: 2, waveColour: "#111111", waveStyle: "flow", progressColour: "#ffffff" },
     tracks: []
   }
